@@ -6,7 +6,6 @@ import {presentationTool} from 'sanity/presentation'
 import {linkResolverPreview} from './src/linkResolverPreview'
 import {colorInput} from '@sanity/color-input'
 import {structure} from './src/deskStructure'
-import {resolveProductionUrl} from './src/actions/resolveProductionUrl'
 import {media, mediaAssetSource} from 'sanity-plugin-media'
 // import {defaultDocumentNode} from './src/defaultDocumentNode'
 
@@ -62,8 +61,5 @@ export default defineConfig({
     image: {
       assetSources: () => [mediaAssetSource],
     },
-  },
-  document: {
-    actions: [resolveProductionUrl],
   },
 })

@@ -14,7 +14,8 @@ const config: ClientConfig = {
   apiVersion,
   // set CDN to live API in development mode
   useCdn: process.env.NODE_ENV === "development" ? true : true,
-  // perspective: draftMode().isEnabled ? "previewDrafts" : "published",
+  // Le token donne accès aux brouillons : sans cette ligne, la perspective "raw" pourrait les exposer sur le site public
+  perspective: "published",
   token,
 };
 
@@ -54,7 +55,8 @@ export async function sanityFetch<QueryResponse>({
   qParams?: QueryParams;
   tags: string[];
 }): Promise<QueryResponse> {
-  return client.fetch<QueryResponse>(query, qParams, {
+  // Pas de CDN Sanity : le cache Next suffit, et le CDN pourrait renvoyer une version périmée juste après le webhook de revalidation
+  return client.withConfig({ useCdn: false }).fetch<QueryResponse>(query, qParams, {
     cache: process.env.NODE_ENV === "development" ? "no-store" : "force-cache",
     next: { tags },
   });

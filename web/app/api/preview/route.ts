@@ -1,17 +1,9 @@
-import { draftMode } from "next/headers";
-import { redirect } from "next/navigation";
+import { defineEnableDraftMode } from "next-sanity/draft-mode";
+import { client } from "../../sanity-api/sanity.client";
+import { token } from "../../sanity-api/sanity.api";
 
-export async function GET(request: Request) {
-  const draft = await draftMode();
-  const { searchParams } = new URL(request.url);
-
-  const preview = searchParams.get("sanity-preview-pathname") || "";
-  console.log({ preview });
-  const target = preview;
-
-  console.log({ target });
-
-  // draftMode().enable();
-  draft.enable();
-  redirect(target);
-}
+// Active le mode brouillon uniquement si l'URL contient un secret valide généré par le Presentation tool du Studio
+// (réservé aux utilisateurs connectés au back office) ; sinon 401.
+export const { GET } = defineEnableDraftMode({
+  client: client.withConfig({ token }),
+});
