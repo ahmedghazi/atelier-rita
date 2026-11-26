@@ -4,6 +4,8 @@ import type { NextConfig } from "next";
 const frameAncestors = [
   "'self'",
   "https://backoffice--rita.sanity.studio",
+  // Studio ouvert depuis le dashboard Sanity : frame-ancestors vérifie toute la chaîne de parents
+  "https://www.sanity.io",
   ...(process.env.NODE_ENV === "development" ? ["http://localhost:3333"] : []),
 ].join(" ");
 
